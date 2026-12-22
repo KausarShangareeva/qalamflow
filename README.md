@@ -1,172 +1,166 @@
-# 📅 QalamFlow — Weekly Study Planner
+<div align="center">
 
-Welcome to **QalamFlow** — a smart weekly study planner for students.
-This project features **JWT & Google OAuth authentication**, **PDF export**, **dark mode**, **student feedback**, and a **project suggestion system** with Telegram and email notifications.
+<br />
 
----
+# 📅 QalamFlow
 
+### _Design your study plan in five minutes_
 
-## 🔗 Demo
+<br />
 
-Check out the project live: [QalamFlow](https://qalamflow.com/)
+![React](https://img.shields.io/badge/React-19-00A35B?style=flat-square&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-00A35B?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-7-00A35B?style=flat-square&logo=vite&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5-0B0F0D?style=flat-square&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-0B0F0D?style=flat-square&logo=mongodb&logoColor=white)
+![Netlify](https://img.shields.io/badge/Netlify-Deployed-00A35B?style=flat-square&logo=netlify&logoColor=white)
 
----
+<br />
 
-## 🚀 Features
+> A weekly study planner for students. Choose your subjects, put them in the week,
+> and print the plan or save it as a PDF. **It started as my final project at Technigo**
+> and now runs on its own domain in English and Russian.
 
-- 🔐 **Authentication** — register/login with email+password or Google OAuth
-- 🌙 **Dark / Light mode** — theme toggle with localStorage persistence
-- 📅 **Weekly planner** — build a personalized study schedule with subjects and time slots
-- 📄 **PDF export** — print or download your weekly plan as a PDF
-- 💬 **Feedback page** — leave reviews with emoji reactions (Bad / Decent / Love it!)
-- 🗳️ **Suggest a project** — submit project ideas with Telegram + email notifications
-- 👤 **Custom avatar** — upload a profile picture from the workspace
-- 🖥️ **Optimistic UI** — feedback posts instantly without waiting for the server
-- 📱 **Fully responsive** — works on desktop and mobile
+<br />
 
----
+🌐 **Live demo →** [qalamflow.com](https://qalamflow.com/)
 
-## 📦 Tech Stack
+<br />
 
-### Frontend
+![QalamFlow start page](docs/images/qalamflow.jpg)
 
-- **React 19** + **TypeScript** — UI library
-- **Vite** — build tool
-- **React Router v7** — client-side routing
-- **CSS Modules** — component-level styling
-- **emoji-picker-react** — Apple-style emoji rendering
-- **jsPDF** — PDF generation
-- **Lucide React** — icon library
-- **@react-oauth/google** — Google Sign-In
+<br />
 
-### Backend
-
-- **Express.js 5** — REST API
-- **MongoDB + Mongoose** — database
-- **JWT (jsonwebtoken)** — token-based authentication
-- **bcryptjs** — password hashing
-- **nodemailer** — email notifications
-- **Telegram Bot API** — instant notifications on new suggestions
+</div>
 
 ---
 
-## 📂 Project Structure
+## ✨ Features
+
+- **📅 Weekly planner** — subjects and time slots for the whole week
+- **📄 PDF export** — print the plan or save it, portrait or landscape
+- **🔐 Sign-in** — email and password, or Google
+- **💾 Saved plans** — your weeks are kept in your account
+- **🌍 Two languages** — English and Russian
+- **🤖 AI planner** — asks about your goals and time, then suggests a week
+- **🌙 Dark and light mode** — the choice is saved in the browser
+- **💬 Feedback page** — reviews with emoji reactions, shown at once
+- **🗳️ Suggestions** — ideas reach the team by Telegram and email
+- **👤 Custom avatar** — upload your own picture
+- **📱 Responsive** — from 320 to 1600 px
+
+---
+
+## 🧰 Tools & Tech Stack
+
+| Layer             | Tools                                             |
+| ----------------- | ------------------------------------------------- |
+| **Frontend**      | React 19, TypeScript, Vite 7, React Router 7      |
+| **Styling**       | CSS Modules                                       |
+| **PDF**           | jsPDF                                             |
+| **Languages**     | `i18next`, `react-i18next`                        |
+| **UI & Icons**    | Lucide React, `react-icons`, `emoji-picker-react` |
+| **Backend**       | Node.js, Express 5                                |
+| **Database**      | MongoDB with Mongoose                             |
+| **Sign-in**       | JWT, bcryptjs, Google OAuth                       |
+| **Notifications** | Telegram Bot API, Nodemailer                      |
+| **AI / LLM**      | Claude (`@anthropic-ai/sdk`)                      |
+
+---
+
+## 📁 Project Structure
 
 ```
-📂 frontend/src/
-  📂 api/
-    client.ts               # Typed fetch wrapper
-    types.ts                # Shared TypeScript interfaces
-  📂 components/
-    Navigation.tsx          # Top nav with auth state & theme toggle
-    Footer.tsx              # Site footer
-    UserAvatar.tsx          # Avatar with edit overlay
-    TagIcon.tsx             # Apple-style emoji renderer
-    CTAButton.tsx           # Reusable CTA button
-    Logo.tsx                # Brand logo
-    ProtectedRoute.tsx      # Auth guard for private routes
-  📂 context/
-    AuthContext.tsx         # User session & login/logout
-    AvatarContext.tsx       # Custom avatar upload via canvas
-    ThemeContext.tsx        # Dark/light mode
-  📂 hooks/
-    useAvatar.ts            # Re-export of AvatarContext hook
-    useCopy.ts              # Clipboard copy helper
-  📂 pages/
-    Home/                   # Landing page with features & how-it-works
-    Workspace/              # Weekly planner + PDF export
-    Feedback.tsx            # Student reviews with emoji reactions
-    SuggestProject.tsx      # Project idea submission form
-    Login.tsx               # Email & Google login
-    Register.tsx            # Registration form
-    NotFound.tsx            # 404 page
-
-📂 backend/
-  server.js                 # Express app entry point
-  📂 config/
-    mongodb.js              # MongoDB connection
-  📂 controllers/
-    authController.js       # register, login, googleLogin, getMe
-    feedbackController.js   # CRUD for feedback entries
-    suggestionController.js # Submit project suggestions + notify
-  📂 middleware/
-    auth.js                 # JWT auth middleware
-    optionalAuth.js         # Auth middleware (non-blocking)
-  📂 models/
-    User.js                 # User schema (name, email, password, avatar)
-    Feedback.js             # Feedback schema (rating, message, userId)
-    Suggestion.js           # Suggestion schema (title, details, type)
-  📂 routes/
-    auth.js                 # /api/auth/*
-    feedback.js             # /api/feedback/*
-    suggestions.js          # /api/suggestions/*
-  📂 services/
-    notify.js               # sendTelegram() & sendEmail()
+qalamflow/
+├── frontend/src/
+│   ├── pages/          # Home, workspace, feedback, login, register
+│   ├── components/     # Navigation, footer, avatar, buttons
+│   ├── context/        # Auth, avatar and theme
+│   ├── hooks/
+│   └── api/            # Typed fetch client
+├── backend/
+│   ├── server.js       # Express app
+│   ├── controllers/    # Auth, feedback, suggestions, plans, AI
+│   ├── models/         # MongoDB schemas
+│   ├── routes/         # API routes
+│   ├── middleware/     # JWT checks
+│   └── services/       # Telegram and email
+└── netlify.toml
 ```
 
 ---
 
-## 🗂️ Pages
+## 🚀 Getting Started
 
-| Route              | Description                       |
-| ------------------ | --------------------------------- |
-| `/`                | Home — landing page with features |
-| `/workspace`       | Weekly planner (protected)        |
-| `/feedback`        | Student reviews                   |
-| `/suggest-project` | Submit a project idea             |
-| `/login`           | Login (email or Google)           |
-| `/register`        | Create an account                 |
-
----
-
-## 🔑 Environment Variables
-
-### Backend (`backend/.env`)
-
-```
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-GOOGLE_CLIENT_ID=your_google_client_id
-TELEGRAM_BOT_TOKEN=your_telegram_bot_token
-TELEGRAM_CHAT_ID=your_telegram_chat_id
-EMAIL_USER=your_gmail_address
-EMAIL_PASS=your_gmail_app_password
-```
-
----
-
-## 🛠️ Installation
+**1. Clone the repository**
 
 ```bash
-# Clone the repository
-git clone <repository-url>
-
-# ── Backend ──
-cd backend
-npm install
-npm run dev        # runs on http://localhost:3000
-
-# ── Frontend ──
-cd frontend
-npm install
-npm run dev        # runs on http://localhost:3001
+git clone https://github.com/KausarShangareeva/qalamflow.git
+cd qalamflow
 ```
 
+**2. Install dependencies**
+
+```bash
+# Frontend
+cd frontend && npm install
+
+# Backend, in a second terminal
+cd backend && npm install
+```
+
+**3. Configure environment variables**
+
+`backend/.env`
+
+```env
+MONGO_URI=mongodb://localhost:27017/qalamflow
+JWT_SECRET=a-long-random-string
+PORT=5000
+
+# Optional: notifications about new suggestions
+TELEGRAM_BOT_TOKEN=your-bot-token
+TELEGRAM_CHAT_ID=your-chat-id
+GMAIL_USER=your-gmail-address
+GMAIL_APP_PASSWORD=your-app-password
+
+# Optional: AI planner
+ANTHROPIC_API_KEY=your-claude-key
+```
+
+`frontend/.env`
+
+```env
+VITE_GOOGLE_CLIENT_ID=your-google-client-id
+```
+
+**4. Run both servers**
+
+```bash
+# Terminal 1: backend, http://localhost:5000
+cd backend && npm run dev
+
+# Terminal 2: frontend, http://localhost:3000
+cd frontend && npm run dev
+```
+
+Open **http://localhost:3000**
+
 ---
 
-## 🧠 How It Works
+## 📄 Pages
 
-1. **Sign up or log in** — create an account or use Google
-2. **Build your plan** — add subjects, time slots, and days in the Workspace
-3. **Export to PDF** — print or save your weekly schedule
-4. **Leave feedback** — rate the app and share your experience
-5. **Suggest a project** — submit an idea and get notified via Telegram/email
+| Route                 | Description     |
+| --------------------- | --------------- |
+| `/`                   | Home            |
+| `/workspace`          | Weekly planner  |
+| `/feedback`           | Student reviews |
+| `/suggest-project`    | Send an idea    |
+| `/login`, `/register` | Email or Google |
 
 ---
 
-## ⚡ Lighthouse Scores (incognito, production)
-
-![Lighthouse scores](./frontend/public/Lightroom.png)
+## ⚡ Lighthouse Scores
 
 | Metric         | Score |
 | -------------- | ----- |
@@ -175,17 +169,14 @@ npm run dev        # runs on http://localhost:3001
 | Best Practices | 96    |
 | SEO            | 100   |
 
+_Measured in production, in an incognito window._
+
 ---
 
-## 🌐 Browser Compatibility
+<div align="center">
 
-Tested and working on:
+<br />
 
-| Browser | Version | Status          |
-| ------- | ------- | --------------- |
-| Chrome  | 120+    | ✅ Full support |
-| Firefox | 121+    | ✅ Full support |
-| Safari  | 17+     | ✅ Full support |
-| Edge    | 120+    | ✅ Full support |
+Discipline is freedom 📅
 
-Responsive design covers **320px – 1600px** screen widths.
+</div>
