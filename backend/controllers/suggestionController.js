@@ -1,4 +1,5 @@
 const Suggestion = require("../models/Suggestion");
+const { escapeHtml } = require("../utils/text");
 const { sendTelegram, sendEmail } = require("../services/notify");
 
 exports.createSuggestion = async (req, res) => {
@@ -22,15 +23,15 @@ exports.createSuggestion = async (req, res) => {
 
     const tgText =
       `💡 <b>New suggestion on QalamFlow</b>\n\n` +
-      `👤 <b>${name}</b> (${email})\n` +
-      `📁 ${projectType} — <b>${title}</b>\n\n` +
-      `${details}`;
+      `👤 <b>${escapeHtml(name)}</b> (${escapeHtml(email)})\n` +
+      `📁 ${escapeHtml(projectType)} — <b>${escapeHtml(title)}</b>\n\n` +
+      `${escapeHtml(details)}`;
 
     const emailHtml =
-      `<h2>💡 New suggestion: ${title}</h2>` +
-      `<p><b>From:</b> ${name} (${email})</p>` +
-      `<p><b>Type:</b> ${projectType}</p>` +
-      `<hr/><p>${details.replace(/\n/g, "<br/>")}</p>`;
+      `<h2>💡 New suggestion: ${escapeHtml(title)}</h2>` +
+      `<p><b>From:</b> ${escapeHtml(name)} (${escapeHtml(email)})</p>` +
+      `<p><b>Type:</b> ${escapeHtml(projectType)}</p>` +
+      `<hr/><p>${escapeHtml(details).replace(/\n/g, "<br/>")}</p>`;
 
     // Добавляем await для гарантии отправки на бесплатных хостингах
     try {

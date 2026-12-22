@@ -42,7 +42,8 @@
 - **🔐 Sign-in** — email and password, or Google
 - **💾 Saved plans** — your weeks are kept in your account
 - **🌍 Two languages** — English and Russian
-- **🤖 AI planner** — asks about your goals and time, then suggests a week
+- **🛡️ Protected API** — only the author can change a review, with limits on sign-in and forms
+- **🤖 AI planner (in the API)** — asks about your goals and suggests a week; the screen for it is hidden for now
 - **🌙 Dark and light mode** — the choice is saved in the browser
 - **💬 Feedback page** — reviews with emoji reactions, shown at once
 - **🗳️ Suggestions** — ideas reach the team by Telegram and email
@@ -57,7 +58,7 @@
 | ----------------- | ------------------------------------------------- |
 | **Frontend**      | React 19, TypeScript, Vite 7, React Router 7      |
 | **Styling**       | CSS Modules                                       |
-| **PDF**           | jsPDF                                             |
+| **PDF**           | Browser print to PDF                              |
 | **Languages**     | `i18next`, `react-i18next`                        |
 | **UI & Icons**    | Lucide React, `react-icons`, `emoji-picker-react` |
 | **Backend**       | Node.js, Express 5                                |
@@ -65,6 +66,8 @@
 | **Sign-in**       | JWT, bcryptjs, Google OAuth                       |
 | **Notifications** | Telegram Bot API, Nodemailer                      |
 | **AI / LLM**      | Claude (`@anthropic-ai/sdk`)                      |
+| **Tests**         | Vitest, Node test runner, Supertest               |
+| **CI**            | GitHub Actions: lint, types, tests, build         |
 
 ---
 
@@ -79,7 +82,9 @@ qalamflow/
 │   ├── hooks/
 │   └── api/            # Typed fetch client
 ├── backend/
-│   ├── server.js       # Express app
+│   ├── app.js          # Express app
+│   ├── server.js       # Database connection and start
+│   ├── test/           # API tests
 │   ├── controllers/    # Auth, feedback, suggestions, plans, AI
 │   ├── models/         # MongoDB schemas
 │   ├── routes/         # API routes
@@ -145,6 +150,13 @@ cd frontend && npm run dev
 ```
 
 Open **http://localhost:3000**
+
+**5. Run the tests**
+
+```bash
+cd frontend && npm run lint && npm run typecheck && npm test
+cd backend && npm test
+```
 
 ---
 

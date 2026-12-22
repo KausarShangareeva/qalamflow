@@ -26,6 +26,92 @@
     "loadingTitleWith": ", your project idea is awesome 🙂",
     "loadingTitleWithout": "Your project idea is awesome 🙂",
     "successTitle": "Got it! 🎉",
-    "successSub": "I'll review your request and get in touch soon"
+    "successSub": "I'll review your request and get in touch soon",
+    "topics": {
+      "AI": "AI",
+      "Education": "Education",
+      "Business": "Business",
+      "Personal Site": "Personal site",
+      "Gaming": "Games"
+    },
+    "stats": [
+      {
+        "value": "6+ years in UI design",
+        "label": "UI/UX design in Figma"
+      },
+      {
+        "value": "Full-stack developer",
+        "label": "React.js • Node.js • Modern web apps"
+      },
+      {
+        "value": "Open to new projects",
+        "label": "Looking for interesting ideas to build"
+      }
+    ],
+    "timelines": {
+      "Urgent": [
+        "Urgent",
+        "1–2 weeks"
+      ],
+      "Fast": [
+        "Fast",
+        "2–3 weeks"
+      ],
+      "Flexible": [
+        "Flexible",
+        "1–2 months"
+      ],
+      "No rush": [
+        "No rush",
+        "No date"
+      ]
+    },
+    "tags": {
+      "AI": [
+        "AI chatbot",
+        "AI assistant",
+        "Content generator",
+        "AI automation",
+        "AI images",
+        "AI SaaS",
+        "AI API integration",
+        "AI productivity"
+      ],
+      "Education": [
+        "Language learning",
+        "Online courses",
+        "Learning platform",
+        "Study planner",
+        "Educational app",
+        "Course website"
+      ],
+      "Business": [
+        "Company website",
+        "SaaS platform",
+        "Marketplace",
+        "CRM / dashboard",
+        "Booking system",
+        "Online service",
+        "Startup MVP",
+        "Admin panel"
+      ],
+      "Personal Site": [
+        "Portfolio",
+        "Personal blog",
+        "CV website",
+        "Personal brand",
+        "Landing page",
+        "Personal dashboard"
+      ],
+      "Gaming": [
+        "Browser game",
+        "Multiplayer",
+        "Game landing page",
+        "Gaming community",
+        "Leaderboard system",
+        "Game dashboard"
+      ]
+    },
+    "error": "Your idea was not sent. Please check your connection and try again."
   }
 }

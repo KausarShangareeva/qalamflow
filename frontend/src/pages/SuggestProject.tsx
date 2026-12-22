@@ -7,94 +7,28 @@ import { ChevronLeft, Sparkles } from "lucide-react";
 import { api } from "../api/client";
 import styles from "./SuggestProject.module.css";
 
+// Values are sent to the server in English; the visible text lives in data/{en,ru}/suggestProject.json.
 const TOPICS = [
-  { value: "AI", label: "ИИ", emoji: "🤖" },
-  { value: "Education", label: "Образование", emoji: "📚" },
-  { value: "Business", label: "Бизнес", emoji: "💼" },
-  { value: "Personal Site", label: "Личный сайт", emoji: "🌱" },
-  { value: "Gaming", label: "Игры", emoji: "🎮" },
+  { value: "AI", emoji: "🤖" },
+  { value: "Education", emoji: "📚" },
+  { value: "Business", emoji: "💼" },
+  { value: "Personal Site", emoji: "🌱" },
+  { value: "Gaming", emoji: "🎮" },
 ];
 
 const STATS = [
-  {
-    value: "6+ лет в UI-дизайне",
-    label: "UI/UX дизайн в Figma",
-    icon: "🎨",
-    colorClass: "statBlue",
-  },
-  {
-    value: "Full-Stack разработчик",
-    label: "React.js • Node.js • Современные веб-приложения",
-    icon: "💻",
-    colorClass: "statYellow",
-  },
-  {
-    value: "Открыт для новых проектов",
-    label: "Ищу интересные идеи для реализации",
-    icon: "🚀",
-    colorClass: "statGreen",
-  },
+  { icon: "🎨", colorClass: "statBlue" },
+  { icon: "💻", colorClass: "statYellow" },
+  { icon: "🚀", colorClass: "statGreen" },
 ];
 
-const TIMELINES = [
-  { value: "Urgent", label: "Срочно", sublabel: "1–2 недели", badge: true },
-  { value: "Fast", label: "Быстро", sublabel: "2–3 недели" },
-  { value: "Flexible", label: "Гибко", sublabel: "1–2 месяца" },
-  { value: "No rush", label: "Не срочно", sublabel: "Без даты" },
-];
-
-const TOPIC_TAGS: Record<string, string[]> = {
-  AI: [
-    "AI Чатбот",
-    "AI Ассистент",
-    "Генератор контента",
-    "AI Автоматизация",
-    "AI Изображения",
-    "AI SaaS",
-    "AI API Интеграция",
-    "AI Продуктивность",
-  ],
-  Education: [
-    "Изучение языков",
-    "Онлайн-курсы",
-    "Платформа обучения",
-    "Планировщик учёбы",
-    "Образовательное приложение",
-    "Сайт курса",
-  ],
-  Business: [
-    "Сайт компании",
-    "SaaS платформа",
-    "Маркетплейс",
-    "CRM / Дашборд",
-    "Система бронирования",
-    "Онлайн-сервис",
-    "MVP стартапа",
-    "Панель администратора",
-  ],
-  "Personal Site": [
-    "Портфолио",
-    "Личный блог",
-    "Сайт-резюме",
-    "Личный бренд",
-    "Лендинг",
-    "Личный дашборд",
-  ],
-  Gaming: [
-    "Браузерная игра",
-    "Мультиплеер",
-    "Лендинг для игры",
-    "Игровое сообщество",
-    "Система лидерборда",
-    "Игровой дашборд",
-  ],
-};
+const TIMELINES = ["Urgent", "Fast", "Flexible", "No rush"];
 
 const TOTAL_STEPS = 5;
 
 export default function SuggestProject() {
   const { user } = useAuth();
-  const { get } = useCopy();
+  const { get, getArray } = useCopy();
   const [step, setStep] = useState(1);
   const [topic, setTopic] = useState("");
   const [timeline, setTimeline] = useState("");
@@ -103,11 +37,13 @@ export default function SuggestProject() {
   const [contact, setContact] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [error, setError] = useState("");
   const [progress, setProgress] = useState(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   async function handleSubmit() {
     setIsSubmitting(true);
+    setError("");
     setProgress(0);
 
     intervalRef.current = setInterval(() => {
@@ -133,15 +69,16 @@ export default function SuggestProject() {
         }),
         minDelay,
       ]);
-    } catch {
-      await minDelay;
-    } finally {
-      clearInterval(intervalRef.current!);
       setProgress(100);
       setTimeout(() => {
         setIsSubmitting(false);
         setIsSuccess(true);
       }, 600);
+    } catch {
+      setIsSubmitting(false);
+      setError(get("suggestProject.error"));
+    } finally {
+      clearInterval(intervalRef.current!);
     }
   }
 
@@ -260,7 +197,7 @@ export default function SuggestProject() {
                           <span className={styles.optionIcon}>
                             <TagIcon icon={t.emoji} size={20} />
                           </span>
-                          <span className={styles.optionLabel}>{t.label}</span>
+                          <span className={styles.optionLabel}>{get(`suggestProject.topics.${t.value}`)}</span>
                         </button>
                       </li>
                     ))}
@@ -275,18 +212,18 @@ export default function SuggestProject() {
                     {get("suggestProject.step2Title")}
                   </h3>
                   <div className={styles.statList}>
-                    {STATS.map((s) => (
+                    {STATS.map((s, index) => (
                       <div
-                        key={s.value}
+                        key={s.icon}
                         className={`${styles.statCard} ${styles[s.colorClass]}`}
                       >
                         <span className={styles.flex}>
                           <TagIcon icon={s.icon} size={20} />
                           <strong className={styles.statValue}>
-                            {s.value}
+                            {get(`suggestProject.stats.${index}.value`)}
                           </strong>
                         </span>
-                        <p className={styles.statLabel}>{s.label}</p>
+                        <p className={styles.statLabel}>{get(`suggestProject.stats.${index}.label`)}</p>
                       </div>
                     ))}
                   </div>
@@ -306,29 +243,32 @@ export default function SuggestProject() {
                     {get("suggestProject.step3Sub")}
                   </p>
                   <ul className={styles.optionList}>
-                    {TIMELINES.map((t) => (
-                      <li key={t.value}>
+                    {TIMELINES.map((value) => {
+                      const [label, sublabel] = getArray<string>(`suggestProject.timelines.${value}`);
+                      return (
+                      <li key={value}>
                         <button
-                          className={`${styles.optionBtn} ${styles.timelineBtn} ${timeline === t.value ? styles.optionBtnActive : ""}`}
+                          className={`${styles.optionBtn} ${styles.timelineBtn} ${timeline === value ? styles.optionBtnActive : ""}`}
                           onClick={() => {
-                            setTimeline(t.value);
+                            setTimeline(value);
                             setTimeout(() => setStep(4), 180);
                           }}
                         >
                           <span className={styles.optionLabel}>
-                            {t.label}
+                            {label}
                             <span className={styles.optionSub}>
-                              {t.sublabel}
+                              {sublabel}
                             </span>
                           </span>
-                          {t.badge && (
+                          {value === "Urgent" && (
                             <span className={styles.urgentBadge}>
                               {get("suggestProject.urgentBadge")}
                             </span>
                           )}
                         </button>
                       </li>
-                    ))}
+                      );
+                    })}
                   </ul>
                 </div>
               )}
@@ -343,7 +283,7 @@ export default function SuggestProject() {
                     {get("suggestProject.step4Sub")}
                   </p>
                   <div className={styles.tagGrid}>
-                    {(TOPIC_TAGS[topic] ?? []).map((tag) => (
+                    {getArray<string>(`suggestProject.tags.${topic}`).map((tag) => (
                       <button
                         key={tag}
                         className={`${styles.tagPill} ${selectedTags.includes(tag) ? styles.tagPillActive : ""}`}
@@ -392,7 +332,7 @@ export default function SuggestProject() {
                       </label>
                       <input
                         id="sp-contact"
-                        type="email"
+                        type="text"
                         autoComplete="email"
                         className={styles.fieldInput}
                         placeholder={get("suggestProject.contactPlaceholder")}
@@ -401,6 +341,7 @@ export default function SuggestProject() {
                       />
                     </div>
 
+                    {error && <p className={styles.formError} role="alert">{error}</p>}
                     <CTAButton
                       disabled={!name.trim() || !contact.trim()}
                       onClick={handleSubmit}

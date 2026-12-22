@@ -56,7 +56,7 @@ i18n
         ),
       },
     },
-    fallbackLng: "ru",
+    fallbackLng: "en",
     supportedLngs: SUPPORTED_LANGUAGES as unknown as string[],
     nonExplicitSupportedLngs: true,
     interpolation: {

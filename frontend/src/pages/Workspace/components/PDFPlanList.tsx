@@ -7,6 +7,7 @@ import type { SavedPlan, ScheduleEntry } from "../types";
 import TAGS from "../../../data/ru/tags.json";
 import WEEKDAYS from "../../../data/ru/weekdays.json";
 import TagIcon from "../../../components/TagIcon";
+import { isDefaultTitle } from "../utils/planHelpers";
 import styles from "./PDFPlanList.module.css";
 
 interface PDFPlanListProps {
@@ -165,9 +166,7 @@ export default function PDFPlanList({
               )}
 
               <h3 className={styles.title}>
-                {plan.title?.includes("weekly plan") || plan.title?.includes("Empty plan")
-                  ? get("workspace.weekPlanTitle")
-                  : plan.title}
+                {isDefaultTitle(plan.title) ? get("workspace.weekPlanTitle") : plan.title}
               </h3>
 
               <ul className={styles.courseList}>
@@ -179,7 +178,9 @@ export default function PDFPlanList({
                     </span>
                     <span className={styles.courseMeta}>
                       ({formatDays(row.days)}){" · "}
-                      {row.hours % 1 === 0 ? row.hours : row.hours.toFixed(1)}ч
+                      {get("workspace.hoursShort", {
+                        count: row.hours % 1 === 0 ? row.hours : row.hours.toFixed(1),
+                      })}
                     </span>
                   </li>
                 ))}

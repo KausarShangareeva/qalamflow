@@ -1,7 +1,4 @@
-import type React from "react";
 import { Emoji, EmojiStyle } from "emoji-picker-react";
-import * as Si from "react-icons/si";
-import * as Fa from "react-icons/fa";
 
 /** Convert an emoji string to the unified hex code format emoji-picker-react uses */
 function toUnified(icon: string): string {
@@ -33,21 +30,8 @@ function isEmoji(icon: string): boolean {
 }
 
 /**
- * Resolves "si:youtube" → SiYoutube, "fa:heart" → FaHeart from react-icons.
- */
-function resolveReactIcon(icon: string): React.ElementType | null {
-  const [prefix, name] = icon.split(":");
-  if (!name) return null;
-  const key = prefix.toUpperCase() + name.charAt(0).toUpperCase() + name.slice(1);
-  if (prefix === "si") return (Si as Record<string, React.ElementType>)[key] ?? null;
-  if (prefix === "fa") return (Fa as Record<string, React.ElementType>)[key] ?? null;
-  return null;
-}
-
-/**
  * Renders a tag icon:
  * - "/xxx.svg" / "/xxx.png" → local image from /public
- * - "si:youtube" / "fa:heart" → react-icons SVG
  * - emoji → Apple-style image via emoji-picker-react
  * - anything else → plain <span>
  */
@@ -71,11 +55,6 @@ export default function TagIcon({
         style={{ display: "inline-block", verticalAlign: "middle", objectFit: "contain" }}
       />
     );
-  }
-
-  if (icon.includes(":")) {
-    const Icon = resolveReactIcon(icon);
-    if (Icon) return <Icon size={size} />;
   }
 
   if (isFlagEmoji(icon)) {

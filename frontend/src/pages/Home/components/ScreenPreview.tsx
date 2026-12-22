@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Save, Printer } from "lucide-react";
 import { useCopy } from "../../../hooks/useCopy";
+import { useLocalizedTags } from "../../../hooks/useLocalizedTags";
 import { useLocalizedWeekdays } from "../../../hooks/useLocalizedWeekdays";
 import WEEKDAYS from "../../../data/ru/weekdays.json";
 import { t as demoTag } from "../../../utils/demoTags";
@@ -83,6 +84,7 @@ function getSpan(day: string, time: string, times: string[]): number {
 export default function ScreenPreview() {
   const { get } = useCopy();
   const { shortForRuShort } = useLocalizedWeekdays();
+  const { translateName } = useLocalizedTags();
   const tableRef = useRef<HTMLDivElement>(null);
 
   function buildPrintTable(): string {
@@ -100,7 +102,7 @@ export default function ScreenPreview() {
       }
     }
 
-    const header = `<tr><th></th>${DAYS.map((d) => `<th>${d}</th>`).join("")}</tr>`;
+    const header = `<tr><th></th>${DAYS.map((d) => `<th>${shortForRuShort[d]}</th>`).join("")}</tr>`;
     const rows = PRINT_TIMES.map((time) => {
       const cells = DAYS.map((day) => {
         const key = `${day}-${time}`;
@@ -110,7 +112,7 @@ export default function ScreenPreview() {
           const span = getSpan(day, time, PRINT_TIMES);
           const bg = `repeating-linear-gradient(-45deg,transparent,transparent 4px,color-mix(in srgb,${entry.color} 10%,transparent) 4px,color-mix(in srgb,${entry.color} 10%,transparent) 7px),${entry.bg}`;
           const iconUrl = emojiToAppleUrl(entry.icon);
-          return `<td rowspan="${span}" style="background:${bg};border-left:3px solid ${entry.color};vertical-align:top;padding:4px 5px 3px;"><span style="display:inline-flex;align-items:center;gap:3px;"><img src="${iconUrl}" style="width:12px;height:12px;flex-shrink:0;" /><span style="font-size:9px;font-weight:600;">${entry.name}</span></span></td>`;
+          return `<td rowspan="${span}" style="background:${bg};border-left:3px solid ${entry.color};vertical-align:top;padding:4px 5px 3px;"><span style="display:inline-flex;align-items:center;gap:3px;"><img src="${iconUrl}" style="width:12px;height:12px;flex-shrink:0;" /><span style="font-size:9px;font-weight:600;">${translateName(entry.name)}</span></span></td>`;
         }
         return `<td></td>`;
       }).join("");
@@ -285,7 +287,7 @@ export default function ScreenPreview() {
                               <TagIcon icon={entry.icon} size={12} />
                             </span>
                             <span className={styles.courseName}>
-                              {entry.name}
+                              {translateName(entry.name)}
                             </span>
                           </span>
                         </td>

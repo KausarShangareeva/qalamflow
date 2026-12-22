@@ -1,12 +1,14 @@
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../../context/AuthContext";
 import { useCopy } from "../../../hooks/useCopy";
+import { useLocalizedTags } from "../../../hooks/useLocalizedTags";
 import CTAButton from "../../../components/CTAButton";
 import styles from "./HeroSection.module.css";
 
 export default function HeroSection() {
   const { user } = useAuth();
   const { get } = useCopy();
+  const { lang } = useLocalizedTags();
   const navigate = useNavigate();
 
   function handleGuestMode() {
@@ -42,7 +44,7 @@ export default function HeroSection() {
         {/* Right column — page mockup */}
         <div className={styles.heroRight}>
           <img
-            src="/QalamFlow_page.jpg"
+            src={lang === "ru" ? "/QalamFlow_page.jpg" : "/QalamFlow_page_en.jpg"}
             alt="QalamFlow preview"
             className={styles.heroMockup}
           />

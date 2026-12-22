@@ -28,7 +28,7 @@ export async function apiRequest<T = unknown>(
   });
 
   const text = await res.text();
-  let data: any;
+  let data: { message?: string };
   try {
     data = text ? JSON.parse(text) : {};
   } catch {

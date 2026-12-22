@@ -115,13 +115,11 @@ export default function FeedbackPage() {
     }));
   }, [user]);
 
-  const isOwn = (entry: FeedbackEntry) => {
-    if (!user) return false;
-    if (entry.userId !== null && user.id) {
-      if (String(entry.userId) === String(user.id)) return true;
-    }
-    return entry.name.trim() === displayName;
-  };
+  // The server checks the same rule: only the author or an admin.
+  const isOwn = (entry: FeedbackEntry) =>
+    Boolean(user) &&
+    (user?.role === "admin" ||
+      (entry.userId !== null && String(entry.userId) === String(user?.id)));
 
   const startEdit = (entry: FeedbackEntry) => {
     setEditingId(entry._id);
@@ -433,7 +431,7 @@ export default function FeedbackPage() {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, name: e.target.value }))
                   }
-                  placeholder={get("feedbackPage.namePlaceholder")} // Текст теперь внутри
+                  placeholder={get("feedbackPage.namePlaceholder")}
                   required
                 />
               </label>

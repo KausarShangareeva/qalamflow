@@ -83,23 +83,40 @@
         "duration2h": "2 hours",
         "addButton": "Add to schedule"
       }
-    }
+    },
+    "demoName": "Mustafa"
   },
   "hero": {
     "badge": "Your study plan",
     "mainTitle": "Discipline is freedom",
     "subTitle": "Design your study plan in 5 minutes and start moving towards results — without burnout",
     "phrases": [
-      { "emoji": "🎯", "text": "finish your course." },
-      { "emoji": "✍️", "text": "build a study plan" },
-      { "emoji": "📄", "text": "download your schedule as PDF" },
-      { "emoji": "🔔", "text": "never miss a lesson" }
+      {
+        "emoji": "🎯",
+        "text": "finish your course."
+      },
+      {
+        "emoji": "✍️",
+        "text": "build a study plan"
+      },
+      {
+        "emoji": "📄",
+        "text": "download your schedule as PDF"
+      },
+      {
+        "emoji": "🔔",
+        "text": "never miss a lesson"
+      }
     ],
     "exploreBtn": "Explore",
     "subMainTitle": "We'll help you"
   },
   "features": {
-    "animatedTags": ["Math", "English", "History"],
+    "animatedTags": [
+      "Math",
+      "English",
+      "History"
+    ],
     "miniSchedule": {
       "monday": "Mon",
       "tuesday": "Tue",
@@ -140,6 +157,9 @@
     "hint": "Try to",
     "hintSuffix": "print 😄",
     "tabPortrait": "Portrait",
-    "tabLandscape": "Landscape"
+    "tabLandscape": "Landscape",
+    "titleStart": "Print",
+    "titleMiddle": "your plan",
+    "titleEnd": "as a PDF"
   }
 }

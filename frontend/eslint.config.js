@@ -20,4 +20,9 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // A provider and its hook live in one file on purpose.
+    files: ['src/context/*.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
 ])

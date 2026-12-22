@@ -29,7 +29,7 @@ const createPlan = async (req, res) => {
 
     const count = await Plan.countDocuments({ userId: req.user.id });
     if (count >= 50) {
-      return res.status(403).json({ message: "Достигнут лимит планов (50)" });
+      return res.status(403).json({ message: "You have reached the limit of 50 plans" });
     }
 
     const user = await User.findById(req.user.id).select("name");

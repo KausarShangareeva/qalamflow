@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuth } from "../../../context/AuthContext";
 import { useCopy } from "../../../hooks/useCopy";
 import { useLocalizedWeekdays } from "../../../hooks/useLocalizedWeekdays";
+import { useLocalizedTags } from "../../../hooks/useLocalizedTags";
 import CTAButton from "../../../components/CTAButton";
 import TagIcon from "../../../components/TagIcon";
 import WEEKDAYS from "../../../data/ru/weekdays.json";
@@ -54,11 +55,8 @@ const COURSES = [
 ];
 
 // ── Mini schedule preview ────────────────────────────────────────────────────
-function MiniSchedulePreview({
-  orientation: _orientation,
-}: {
-  orientation: Tab;
-}) {
+function MiniSchedulePreview() {
+  const { translateName } = useLocalizedTags();
   const { weekdays } = useLocalizedWeekdays();
   const localizedDays = weekdays.days.map((d) => d.short);
   return (
@@ -118,7 +116,7 @@ function MiniSchedulePreview({
                   <span className={styles.schedBlockIcon}>
                     <TagIcon icon={course.icon} size={10} />
                   </span>
-                  <span className={styles.schedBlockLabel}>{course.label}</span>
+                  <span className={styles.schedBlockLabel}>{translateName(course.label)}</span>
                 </div>
               );
             })}
@@ -140,15 +138,15 @@ export default function PDFExport() {
       <div className={styles.header}>
         <div className={styles.first}>
           <h2 className={styles.title}>
-            Распечатай
+            {get("pdfExport.titleStart")}
             <div className={styles.titleIcon}>
               <div className={styles.titleIconCorner} />
               <div className={styles.titleIconBadge}>PDF</div>
             </div>
-            <span style={{ whiteSpace: "nowrap" }}>свой план</span>
+            <span style={{ whiteSpace: "nowrap" }}>{get("pdfExport.titleMiddle")}</span>
           </h2>
         </div>
-        <h2 className={styles.title}>в формате PDF</h2>
+        <h2 className={styles.title}>{get("pdfExport.titleEnd")}</h2>
       </div>
 
       <div className={styles.toggle}>
@@ -170,7 +168,7 @@ export default function PDFExport() {
             active === "horizontal" ? styles.cardLandscape : styles.cardPortrait
           }`}
         >
-          <MiniSchedulePreview orientation={active} />
+          <MiniSchedulePreview />
         </div>
       </div>
 

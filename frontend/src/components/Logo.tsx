@@ -16,12 +16,6 @@ export default function Logo({ size = "medium", showText = true, variant = "dark
     large: 44,
   };
 
-  const fontSizes = {
-    small: 16,
-    medium: 20,
-    large: 24,
-  };
-
   return (
     <div className={styles.logo}>
       <img

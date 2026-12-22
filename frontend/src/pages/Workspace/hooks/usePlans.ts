@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import type { SavedPlan, ScheduleEntry } from "../types";
 import {
-  generatePlanTitle,
+  DEFAULT_PLAN_TITLE,
   generatePlanDescription,
   getDominantColor,
 } from "../utils/planHelpers";
@@ -43,7 +43,7 @@ function migratePlan(plan: SavedPlan): SavedPlan {
 function buildPlanMeta(schedule: ScheduleEntry[], orientation: "vertical" | "horizontal", titleOverride?: string) {
   return {
     color: getDominantColor(schedule),
-    title: titleOverride ?? generatePlanTitle(schedule),
+    title: titleOverride ?? DEFAULT_PLAN_TITLE,
     description: generatePlanDescription(schedule),
     schedule,
     orientation,

@@ -20,9 +20,17 @@ export function getDominantColor(schedule: ScheduleEntry[]): string {
   return topCourse ? (COURSE_COLORS[topCourse] ?? "#6366f1") : "#6366f1";
 }
 
-/** Auto-generate a title from the schedule courses */
-export function generatePlanTitle(_schedule: ScheduleEntry[]): string {
-  return "План недели";
+/** Title a plan gets when the user has not named it (stored in RU, shown in the UI language) */
+export const DEFAULT_PLAN_TITLE = "План недели";
+
+/** True for plans without a name of their own, including the ones from older versions */
+export function isDefaultTitle(title?: string): boolean {
+  return (
+    !title ||
+    title === DEFAULT_PLAN_TITLE ||
+    title.includes("weekly plan") ||
+    title.includes("Empty plan")
+  );
 }
 
 /** Auto-generate a description summarizing schedule contents */

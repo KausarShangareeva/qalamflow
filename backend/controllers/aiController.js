@@ -1,6 +1,7 @@
 const Anthropic = require("@anthropic-ai/sdk");
 
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+const MODEL = process.env.ANTHROPIC_MODEL || "claude-opus-4-6";
+const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || "" });
 
 const SYSTEM_PROMPT = `Ты — ИИ-планировщик для образовательной платформы Qalamflow. Помогаешь пользователям составить детальное недельное расписание.
 
@@ -66,7 +67,10 @@ async function chat(req, res) {
   try {
     const { messages, action } = req.body;
 
-    if (!messages || !Array.isArray(messages)) {
+    if (!process.env.ANTHROPIC_API_KEY) {
+      return res.status(503).json({ error: "AI planner is switched off" });
+    }
+    if (!Array.isArray(messages) || messages.length === 0 || messages.length > 40) {
       return res.status(400).json({ error: "messages required" });
     }
 
@@ -77,7 +81,7 @@ async function chat(req, res) {
       ];
 
       const response = await client.messages.create({
-        model: "claude-opus-4-6",
+        model: MODEL,
         max_tokens: 4096,
         system: SYSTEM_PROMPT,
         messages: apiMessages,
@@ -102,7 +106,7 @@ async function chat(req, res) {
 
     // Regular chat turn
     const response = await client.messages.create({
-      model: "claude-opus-4-6",
+      model: MODEL,
       max_tokens: 1024,
       system: SYSTEM_PROMPT,
       messages,

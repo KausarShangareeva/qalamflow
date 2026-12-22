@@ -52,7 +52,9 @@ export default function Workspace() {
   const pageRef = useRef<HTMLDivElement>(null);
   const autoSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const activePlanIdRef = useRef(activePlanId);
-  activePlanIdRef.current = activePlanId;
+  useEffect(() => {
+    activePlanIdRef.current = activePlanId;
+  }, [activePlanId]);
 
   const [schedule, setSchedule] = useState<ScheduleEntry[]>(() => {
     try {
@@ -78,7 +80,9 @@ export default function Workspace() {
 
   // Ctrl+Z to undo plan deletion
   const deletedPlanRef = useRef<SavedPlan | null>(null);
-  deletedPlanRef.current = deletedPlan;
+  useEffect(() => {
+    deletedPlanRef.current = deletedPlan;
+  }, [deletedPlan]);
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if ((e.ctrlKey || e.metaKey) && e.key === "z" && deletedPlanRef.current) {

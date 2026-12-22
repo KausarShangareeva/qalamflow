@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useCopy } from "../../../hooks/useCopy";
+import { useLocalizedTags } from "../../../hooks/useLocalizedTags";
 import { useLocalizedWeekdays } from "../../../hooks/useLocalizedWeekdays";
 import { useAuth } from "../../../context/AuthContext";
 import { Calendar, GraduationCap, Search, X } from "lucide-react";
@@ -83,6 +84,7 @@ function EmptyTable() {
 }
 
 function FilledTable() {
+  const { translateName } = useLocalizedTags();
   const { days, times } = useDemoSchedule();
   return (
     <div className={styles.filledTableWrap}>
@@ -121,7 +123,7 @@ function FilledTable() {
           <span className={styles.tableBlockEmoji}>
             <TagIcon icon={c.emoji} size={12} />
           </span>
-          <span className={styles.tableBlockLabel}>{c.label}</span>
+          <span className={styles.tableBlockLabel}>{translateName(c.label)}</span>
         </div>
       ))}
     </div>
@@ -135,6 +137,7 @@ function DemoPopup({
   visible: boolean;
   get: (path: string) => string;
 }) {
+  const { translateName } = useLocalizedTags();
   return (
     <div
       className={`${styles.demoPopup} ${visible ? styles.demoPopupVisible : ""}`}
@@ -173,7 +176,7 @@ function DemoPopup({
             <span className={styles.demoChipIcon}>
               <TagIcon icon={c.emoji} size={14} />
             </span>
-            {c.label}
+            {translateName(c.label)}
           </span>
         ))}
       </div>

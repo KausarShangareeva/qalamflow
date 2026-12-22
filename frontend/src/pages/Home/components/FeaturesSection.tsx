@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 import ALL_TAGS from "../../../data/ru/tags.json";
+import { useLocalizedTags } from "../../../hooks/useLocalizedTags";
 import { useLocalizedWeekdays } from "../../../hooks/useLocalizedWeekdays";
 import TagIcon from "../../../components/TagIcon";
 import { t as demoTag } from "../../../utils/demoTags";
@@ -31,11 +32,12 @@ function highlighted(name: string, rows: number) {
 
 const HIGHLIGHTED_ALL_TAGS = [
   highlighted("Чтение Корана", 3),
-  highlighted("Арабский для Корана", 5),
+  highlighted("Арабский", 5),
   highlighted("Фикх", 4),
 ];
 
 function HighlightedCourses() {
+  const { translateName } = useLocalizedTags();
   return (
     <div className={styles.courseBricks}>
       {HIGHLIGHTED_ALL_TAGS.map((course) => (
@@ -52,7 +54,7 @@ function HighlightedCourses() {
               {i === 0 && (
                 <>
                   <span className={styles.courseBrickIcon}>{course.icon}</span>
-                  <span className={styles.courseBrickName}>{course.name}</span>
+                  <span className={styles.courseBrickName}>{translateName(course.name)}</span>
                 </>
               )}
             </div>
@@ -205,7 +207,7 @@ function DownloadPDF({ get }: { get: (path: string) => string }) {
               strokeLinejoin="round"
             />
           </svg>
-          <span className={styles.dlCursorLabel}>Мустафа</span>
+          <span className={styles.dlCursorLabel}>{get("home.demoName")}</span>
         </div>
       </div>
     </div>
@@ -254,6 +256,7 @@ const TAG_ROWS = [
 ];
 
 function AnimatedTags() {
+  const { translateName } = useLocalizedTags();
   return (
     <div className={styles.tagsWrap}>
       {TAG_ROWS.map((row, rowIdx) => {
@@ -279,7 +282,7 @@ function AnimatedTags() {
                 <span className={styles.animTagIcon}>
                   <TagIcon icon={course.icon} size={16} />
                 </span>
-                {course.name}
+                {translateName(course.name)}
               </span>
             ))}
           </div>
@@ -301,7 +304,9 @@ const featureIcons = [
 export default function FeaturesSection() {
   const { getArray, get } = useCopy();
   const { user } = useAuth();
-  const features = getArray("home.features.items");
+  const features = getArray<{ title: string; description: string; subtitle: string }>(
+    "home.features.items",
+  );
 
   return (
     <section id="features" className={styles.features}>

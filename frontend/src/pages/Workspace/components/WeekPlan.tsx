@@ -110,7 +110,9 @@ function getCustomTags(): CustomTag[] {
 function saveCustomTagsToStorage(tags: CustomTag[]) {
   try {
     localStorage.setItem(CUSTOM_TAGS_KEY, JSON.stringify(tags));
-  } catch {}
+  } catch {
+    // Storage can be blocked or full — the planner still works without it.
+  }
 }
 
 function generateDynamicTimeSlots(from: number, to: number): string[] {
@@ -433,7 +435,7 @@ export default function WeekPlan({
         <div className={styles.tableControls}>
           {/* Time range */}
           <div className={styles.timeRangeRow}>
-            <span className={styles.timeRangeLabel}>От</span>
+            <span className={styles.timeRangeLabel}>{get("workspace.timeFrom")}</span>
             <select
               className={styles.timeSelect}
               value={timeFrom}
@@ -449,7 +451,7 @@ export default function WeekPlan({
                 </option>
               ))}
             </select>
-            <span className={styles.timeRangeLabel}>До</span>
+            <span className={styles.timeRangeLabel}>{get("workspace.timeTo")}</span>
             <select
               className={styles.timeSelect}
               value={timeTo}
@@ -694,7 +696,9 @@ function getLastDuration(): number | null {
 function saveLastDuration(d: number) {
   try {
     localStorage.setItem(LAST_DURATION_KEY, String(d));
-  } catch {}
+  } catch {
+    // Storage can be blocked or full — the planner still works without it.
+  }
 }
 
 function getLastCourse(): string | null {
@@ -708,7 +712,9 @@ function getLastCourse(): string | null {
 function saveLastCourse(name: string) {
   try {
     localStorage.setItem(LAST_COURSE_KEY, name);
-  } catch {}
+  } catch {
+    // Storage can be blocked or full — the planner still works without it.
+  }
 }
 
 function CoursePopup({
@@ -738,7 +744,7 @@ function CoursePopup({
   const [newTagColor, setNewTagColor] = useState(PALETTE_COLORS[0]);
 
   const baseCourses = useMemo(
-    () => COURSES.filter((c) => isAdmin || !(c as any).adminOnly) as AnyTag[],
+    () => COURSES.filter((c) => isAdmin || !("adminOnly" in c && c.adminOnly)) as AnyTag[],
     [isAdmin],
   );
 
